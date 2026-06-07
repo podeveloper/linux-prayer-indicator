@@ -1,0 +1,32 @@
+# Linux Prayer Indicator — user configuration.
+# Copy this file to ~/.config/prayer-indicator/config.toml and edit.
+# All sections are optional; missing values fall back to defaults.
+
+[location]
+name      = "İstanbul"
+latitude  = 41.0082
+longitude = 28.9784
+timezone  = 3.0          # UTC offset in hours
+
+[method]
+# Default angles approximate the Diyanet (Türkiye) calculation when paired
+# with the per-prayer minute offsets in [temkin].
+fajr_angle    = 18.0
+isha_angle    = 17.0
+asr_factor    = 1        # 1 = Shafi, 2 = Hanafi
+horizon_angle = 0.833    # standard atmospheric refraction (degrees)
+
+[temkin]
+# Per-prayer minute offsets applied after the astronomical calculation, in
+# minutes. Tune to match your local calendar exactly if needed.
+fajr    = -2
+sunrise = -7
+dhuhr   = 5
+asr     = 4
+maghrib = 7
+isha    = 1
+
+[display]
+language              = "tr"     # "tr" or "en"
+notify_before_minutes = 60       # set to 0 to disable the early warning
+tick_seconds          = 20       # how often the label refreshes

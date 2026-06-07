@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linux-prayer-indicator"
+version = "0.1.0"
+description = "Linux GNOME/Ubuntu system tray countdown to the next Islamic prayer (namaz vakti). Fully offline."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Yasin Korkmaz", email = "yasinkorkmaz.dev@gmail.com" },
+]
+keywords = [
+    "prayer",
+    "namaz",
+    "islam",
+    "diyanet",
+    "gnome",
+    "ubuntu",
+    "appindicator",
+    "tray",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Desktop Environment",
+    "Topic :: Religion",
+]
+# Runtime relies on system GObject Introspection bindings (PyGObject, Gtk-3,
+# AyatanaAppIndicator3, Notify-0.7) which must be installed via the system
+# package manager — they cannot be reliably installed from PyPI. See README.
+dependencies = []
+
+[project.optional-dependencies]
+tomli = ["tomli>=2.0; python_version < '3.11'"]
+
+[project.urls]
+Homepage = "https://github.com/podeveloper/linux-prayer-indicator"
+Issues = "https://github.com/podeveloper/linux-prayer-indicator/issues"
+Source = "https://github.com/podeveloper/linux-prayer-indicator"
+
+[project.scripts]
+prayer-indicator = "prayer_indicator.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prayer_indicator"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/prayer_indicator",
+    "packaging",
+    "examples",
+    "install.sh",
+    "README.md",
+    "LICENSE",
+]

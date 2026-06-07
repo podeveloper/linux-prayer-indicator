@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Prayer Indicator
+GenericName=Prayer Time Countdown
+Comment=Tray indicator counting down to the next Islamic prayer
+Exec=@BIN@
+Icon=appointment-soon
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=10
+Keywords=prayer;namaz;islam;diyanet;

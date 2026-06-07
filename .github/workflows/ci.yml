@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Build & smoke test
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+      fail-fast: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system GI packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3-gi \
+            gir1.2-ayatanaappindicator3-0.1 \
+            gir1.2-notify-0.7 \
+            libnotify-bin
+
+      - name: Install build tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install hatchling build
+
+      - name: Byte-compile sources
+        run: python -m compileall -q src
+
+      - name: Build sdist + wheel
+        run: python -m build --sdist --wheel
+
+      - name: Import smoke test (no GUI)
+        run: |
+          python - <<'PY'
+          import sys, importlib.util
+          # Modules that don't need a display
+          for mod in ("prayer_indicator", "prayer_indicator.config", "prayer_indicator.praytimes"):
+              importlib.import_module(mod)
+              print("ok:", mod)
+          PY
+        env:
+          PYTHONPATH: src
+
+      - name: Calculation regression check
+        run: |
+          python - <<'PY'
+          from datetime import date
+          from prayer_indicator.config import Config
+          from prayer_indicator.praytimes import compute_prayer_times, hours_to_dt, PRAYER_KEYS
+          cfg = Config()
+          t = compute_prayer_times(date(2026, 6, 7), cfg.location, cfg.method, cfg.temkin)
+          for k in PRAYER_KEYS:
+              print(k, hours_to_dt(date(2026, 6, 7), t[k]).strftime("%H:%M"))
+          # Sanity bounds for İstanbul in June.
+          assert 3 <= t["fajr"]   <= 5
+          assert 5 <= t["sunrise"] <= 6
+          assert 12 <= t["dhuhr"] <= 14
+          assert 16 <= t["asr"]   <= 18
+          assert 19 <= t["maghrib"] <= 22
+          assert 21 <= t["isha"]  <= 23
+          PY
+        env:
+          PYTHONPATH: src

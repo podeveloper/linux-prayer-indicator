@@ -1,0 +1,13 @@
+[Unit]
+Description=Linux Prayer Indicator (tray countdown)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@BIN@
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
