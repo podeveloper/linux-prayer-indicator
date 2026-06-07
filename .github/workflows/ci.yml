@@ -55,6 +55,12 @@ jobs:
         env:
           PYTHONPATH: src
 
+      - name: Calibrator smoke test
+        run: |
+          python tools/calibrate_temkin.py examples/diyanet_sample.csv
+        env:
+          PYTHONPATH: src
+
       - name: Calculation regression check
         run: |
           python - <<'PY'

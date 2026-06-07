@@ -41,7 +41,10 @@ Tıkladığında günün tüm vakitlerini gösteren menü açılır. Vakit girdi
 
 ## Screenshot
 
-`docs/screenshot.png` *(coming soon — drop your own here)*
+![tray screenshot](docs/screenshot.png)
+
+The clock icon, the colored status dot and the `HH:MM` countdown live next to
+the system status menu in the GNOME top bar.
 
 ## Requirements
 
@@ -117,9 +120,28 @@ notify_before_minutes = 60   # 0 = disable
 tick_seconds          = 20
 ```
 
-To match a specific local calendar perfectly, calibrate the `[temkin]`
-offsets day by day. For other cities just change `latitude`, `longitude` and
-`timezone`. Hanafi madhhab users should set `asr_factor = 2`.
+For other cities just change `latitude`, `longitude` and `timezone`. Hanafi
+madhhab users should set `asr_factor = 2`.
+
+### Calibrating temkin against an official calendar
+
+To match a specific local calendar perfectly, run the calibrator against a
+CSV exported from your authority's monthly table:
+
+```bash
+python tools/calibrate_temkin.py path/to/diyanet.csv          # preview only
+python tools/calibrate_temkin.py path/to/diyanet.csv --write  # update config.toml
+```
+
+The script reads a CSV with the header
+`date,fajr,sunrise,dhuhr,asr,maghrib,isha`, recomputes the times for each
+date with the current `[location]` and `[method]` settings, and prints the
+median deviation per prayer in minutes. Those medians are the temkin offsets
+that minimize the residual error. A sample is provided at
+[`examples/diyanet_sample.csv`](examples/diyanet_sample.csv).
+
+The calibrator is **offline**; you supply the reference data yourself
+(copy/paste from the Diyanet site into a spreadsheet, export as CSV).
 
 ## Run / stop / uninstall
 
